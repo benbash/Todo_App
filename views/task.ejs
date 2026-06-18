@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks</title>
+</head>
+<body>
+    <h1>Tasks</h1>
+    <% if(tasks) { %>
+    <% if (tasks.length===0) { %>
+    <p>No tasks yet.</p>
+    <% } else {  %>
+    <% for(task of tasks) { %>
+    <div style="clear: both;"> 
+        <form action="/tasks/<%= task.id %>" method="post" style="float: left;">
+            <input type="hidden" name="_method" value="PUT">
+            <input id="completed-<%= task.id %>" type="checkbox" name="completed" <%= task.completed ? 'checked' : '' %> onchange=this.form.submit()> 
+            <label for="completed-<%= task.id %>"><%= task.title %></label>
+        </form> 
+        <form action="/tasks/<%= task.id %>" method="post" style="float: left;">
+            <input type="hidden" name="_method" value="DELETE"> 
+            <button style="background-color: transparent; border: none;" onclick="this.form.submit()"> 🗑 </button>
+        </form>     
+    </div>
+    <% } %>
+    <% } %> 
+    <% } %>
+
+    <br style="clear: both;">
+    <hr>
+    <h3>Add New Task</h3>
+    <form action="/tasks" method="post">
+        <label for="title">NewTask:</label>
+        <br>
+        <input type="text" name="title" required>
+        <br>
+        <input type="submit" value="Add Task">
+    </form>
+</body>
+</html> 
